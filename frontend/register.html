@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | CampusFind</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .auth-logo img {
+            width: 190px;
+            height: auto;
+            display: block;
+            margin: 0 auto 20px;
+        }
+
+        .auth-card {
+            text-align: center;
+        }
+
+        .auth-card form {
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-card">
+
+        <a href="index.html" class="auth-logo">
+            <img src="images/campusfind-logo.png"
+                 alt="CampusFind Logo">
+        </a>
+
+        <h2>Create Your Account</h2>
+
+        <p class="auth-subtitle">
+            Join your campus community today!
+        </p>
+
+        <form id="registerForm">
+
+            <label>Full Name</label>
+            <input type="text" id="name"
+                   placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="password"
+                   placeholder="Create password" required>
+
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword"
+                   placeholder="Confirm password" required>
+
+            <label>College Name</label>
+            <input type="text" id="college"
+                   placeholder="Enter your college name" required>
+
+            <label>Role</label>
+            <select id="role" required>
+                <option value="">Select your role</option>
+                <option>Student</option>
+                <option>Faculty</option>
+                <option>Staff</option>
+            </select>
+
+            <label>Department</label>
+            <input type="text" id="department"
+                   placeholder="Enter your department">
+
+            <label>Student / Staff ID (Optional)</label>
+            <input type="text" id="studentId"
+                   placeholder="Enter your ID">
+
+            <button type="submit" class="auth-button">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+        <a href="index.html" class="back-home">
+            Back to Home
+        </a>
+
+    </div>
+
+    <script src="js/register.js"></script>
+
+</body>
+</html>

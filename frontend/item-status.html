@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Status | CampusFind</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            color: #f1fff6;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(0,230,118,.13), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(0,150,80,.12), transparent 35%),
+                #070d0a;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            background: rgba(7,18,11,.95);
+            border-bottom: 1px solid rgba(0,230,118,.2);
+            box-shadow: 0 8px 25px rgba(0,0,0,.3);
+        }
+
+        header h2 {
+            color: #00e676;
+            letter-spacing: 1px;
+        }
+
+        header a {
+            color: #00e676;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        header a:hover {
+            color: white;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 50px 6%;
+        }
+
+        h1 {
+            color: #00e676;
+            font-size: clamp(30px, 5vw, 40px);
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #a0b9aa;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        .item-card {
+            background: linear-gradient(145deg, #193726, #09140e);
+            border: 1px solid rgba(0,230,118,.2);
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 22px;
+            box-shadow:
+                0 12px 25px rgba(0,0,0,.35),
+                inset 0 1px 1px rgba(255,255,255,.05);
+            transition: .3s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            border-color: #00e676;
+            box-shadow: 0 18px 35px rgba(0,230,118,.12);
+        }
+
+        .item-card h3 {
+            color: #00e676;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .item-card p {
+            color: #c5d9cc;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: rgba(0,230,118,.15);
+            color: #00e676;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .returned {
+            background: rgba(33,150,243,.15);
+            color: #64b5f6;
+        }
+
+        .status-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,230,118,.15);
+        }
+
+        .status-row label {
+            color: #00e676;
+            font-weight: bold;
+        }
+
+        select {
+            padding: 12px;
+            border-radius: 9px;
+            border: 1px solid rgba(0,230,118,.3);
+            background: #0c1b12;
+            color: white;
+            min-width: 160px;
+            outline: none;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(110deg, #00c853, #00e676);
+            color: #04130a;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,230,118,.2);
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            padding: 40px 25px;
+            text-align: center;
+            background: linear-gradient(145deg, #193726, #09140e);
+            border: 1px solid rgba(0,230,118,.2);
+            border-radius: 18px;
+            color: #a0b9aa;
+            box-shadow: 0 12px 25px rgba(0,0,0,.35);
+        }
+
+        .message h3 {
+            color: #00e676;
+            margin-bottom: 12px;
+        }
+
+        #successMessage {
+            display: none;
+            padding: 15px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            background: rgba(0,230,118,.12);
+            border: 1px solid rgba(0,230,118,.3);
+            color: #00e676;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .container {
+                padding: 35px 6%;
+            }
+
+            .status-row {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            select, button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CampusFind</h2>
+    <a href="dashboard.html">Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+    <h1>Item Status Management</h1>
+
+    <p class="subtitle">
+        Manage the status of the found items you have reported.
+        Keep your item information updated.
+    </p>
+
+    <div id="successMessage"></div>
+
+    <div id="itemList">
+        <div class="message">Loading your found items...</div>
+    </div>
+
+</main>
+
+<script>
+    const API_URL = "http://127.0.0.1:5000";
+
+    let user = null;
+
+    try {
+        user = JSON.parse(
+            localStorage.getItem("campusfindUser") || "null"
+        );
+    } catch (error) {
+        user = null;
+    }
+
+    const itemList = document.getElementById("itemList");
+    const successMessage = document.getElementById("successMessage");
+
+    if (!user || !user.user_id) {
+        alert("Please login first.");
+        window.location.href = "login.html";
+    } else {
+        loadItems();
+    }
+
+    async function loadItems() {
+        itemList.innerHTML = `
+            <div class="message">Loading your found items...</div>
+        `;
+
+        try {
+            const response = await fetch(
+                `${API_URL}/my-reports?user_id=${encodeURIComponent(user.user_id)}`
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to load items."
+                );
+            }
+
+            itemList.innerHTML = "";
+
+            const items = data.found_items || [];
+
+            if (items.length === 0) {
+                itemList.innerHTML = `
+                    <div class="message">
+                        <h3>No Found Items Yet</h3>
+                        <p>You have not reported any found items.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            items.forEach(item => {
+
+                const card = document.createElement("div");
+                card.className = "item-card";
+
+                const title = document.createElement("h3");
+                title.textContent = item.item_name || "Unnamed Item";
+
+                const category = document.createElement("p");
+                category.textContent =
+                    "Category: " + (item.category || "Not available");
+
+                const description = document.createElement("p");
+                description.textContent =
+                    "Description: " + (item.description || "Not available");
+
+                const location = document.createElement("p");
+                location.textContent =
+                    "Found Location: " +
+                    (item.found_location || item.item_location || "Not available");
+
+                const currentStatus = item.status || "Found";
+
+                const badge = document.createElement("span");
+
+                badge.className = currentStatus === "Returned"
+                    ? "badge returned"
+                    : "badge";
+
+                badge.textContent = "Current Status: " + currentStatus;
+
+                const row = document.createElement("div");
+                row.className = "status-row";
+
+                const label = document.createElement("label");
+                label.textContent = "Update Status:";
+
+                const select = document.createElement("select");
+
+                ["Found", "Returned"].forEach(status => {
+                    const option = document.createElement("option");
+                    option.value = status;
+                    option.textContent = status;
+                    select.appendChild(option);
+                });
+
+                select.value = currentStatus === "Returned"
+                    ? "Returned"
+                    : "Found";
+
+                const button = document.createElement("button");
+                button.textContent = "Update Status";
+
+                if (currentStatus === "Returned") {
+                    select.disabled = true;
+                    button.disabled = true;
+                    button.textContent = "Item Returned";
+                }
+
+                button.onclick = () => {
+                    updateStatus(item.item_id, select.value, button);
+                };
+
+                row.appendChild(label);
+                row.appendChild(select);
+                row.appendChild(button);
+
+                card.appendChild(title);
+                card.appendChild(category);
+                card.appendChild(description);
+                card.appendChild(location);
+                card.appendChild(badge);
+                card.appendChild(row);
+
+                itemList.appendChild(card);
+            });
+
+        } catch (error) {
+            itemList.innerHTML = `
+                <div class="message">
+                    <h3>Unable to Load Items</h3>
+                    <p>${escapeHTML(error.message)}</p>
+                    <p>Please check whether the backend is running.</p>
+                </div>
+            `;
+        }
+    }
+
+    async function updateStatus(itemId, status, button) {
+        button.disabled = true;
+        button.textContent = "Updating...";
+
+        try {
+            const response = await fetch(
+                `${API_URL}/update-item-status`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        item_id: itemId,
+                        user_id: user.user_id,
+                        status: status
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Status update failed."
+                );
+            }
+
+            successMessage.textContent =
+                data.message || "Item status updated successfully.";
+
+            successMessage.style.display = "block";
+
+            await loadItems();
+
+        } catch (error) {
+            alert(error.message);
+            button.disabled = false;
+            button.textContent = "Update Status";
+        }
+    }
+
+    function escapeHTML(value) {
+        const div = document.createElement("div");
+        div.textContent = value ?? "";
+        return div.innerHTML;
+    }
+</script>
+
+</body>
+</html>

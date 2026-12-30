@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Item | CampusFind</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            color: #ffffff;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(25, 120, 75, 0.25), transparent 35%),
+                radial-gradient(circle at 85% 85%, rgba(18, 90, 55, 0.25), transparent 35%),
+                linear-gradient(135deg, #071b12, #0b2b1c, #06150e);
+            overflow-x: hidden;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.18;
+            pointer-events: none;
+        }
+
+        body::before {
+            background: #19a568;
+            top: -100px;
+            right: -80px;
+        }
+
+        body::after {
+            background: #087443;
+            bottom: -120px;
+            left: -80px;
+        }
+
+        header {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 7%;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            background: rgba(5, 25, 15, 0.65);
+            backdrop-filter: blur(15px);
+        }
+
+        .logo {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: #42d68b;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #d5f5e1;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(83, 207, 135, 0.35);
+            background: rgba(29, 110, 69, 0.25);
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #16834d;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(18, 180, 95, 0.2);
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
+            margin: 65px auto;
+            padding: 20px;
+        }
+
+        .claim-card {
+            position: relative;
+            padding: 48px;
+            border-radius: 24px;
+            border: 1px solid rgba(99, 219, 150, 0.2);
+            background: linear-gradient(
+                145deg,
+                rgba(22, 65, 43, 0.95),
+                rgba(8, 35, 22, 0.96)
+            );
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.45),
+                inset 0 1px 1px rgba(255,255,255,0.12),
+                0 0 35px rgba(24, 160, 91, 0.08);
+            backdrop-filter: blur(20px);
+        }
+
+        .top-line {
+            width: 75px;
+            height: 5px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #18a45d, #65e6a0);
+            margin-bottom: 28px;
+            box-shadow: 0 0 15px rgba(52, 220, 125, 0.45);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 30px;
+            background: rgba(43, 185, 105, 0.14);
+            border: 1px solid rgba(74, 218, 136, 0.25);
+            color: #68e5a0;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #ffffff;
+            margin-bottom: 14px;
+            font-weight: 800;
+        }
+
+        .description {
+            color: #a8c8b5;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            max-width: 650px;
+        }
+
+        .form-group {
+            margin-bottom: 26px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            color: #d8f1e1;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 17px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(113, 192, 143, 0.22);
+            background: rgba(3, 24, 14, 0.75);
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+            box-shadow:
+                inset 4px 4px 10px rgba(0,0,0,0.25),
+                0 5px 12px rgba(0,0,0,0.12);
+            transition: 0.3s;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #789a85;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #39d783;
+            box-shadow:
+                0 0 0 3px rgba(49, 210, 119, 0.12),
+                0 0 20px rgba(49, 210, 119, 0.08);
+        }
+
+        input[readonly] {
+            background: rgba(30, 75, 49, 0.65);
+            color: #9dcbb0;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            min-height: 170px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #24c873, #087c43);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            box-shadow:
+                0 7px 0 #07552f,
+                0 13px 25px rgba(0, 190, 95, 0.2);
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 10px 0 #07552f,
+                0 18px 30px rgba(0, 190, 95, 0.28);
+        }
+
+        .submit-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #07552f;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #message {
+            display: none;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 22px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .note {
+            margin-top: 28px;
+            padding: 17px;
+            border-radius: 12px;
+            background: rgba(38, 115, 68, 0.16);
+            border: 1px solid rgba(80, 194, 117, 0.17);
+            color: #a9ceb5;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 25px;
+            color: #779987;
+            font-size: 13px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .back-btn {
+                font-size: 12px;
+                padding: 10px 12px;
+            }
+
+            .main-container {
+                margin: 25px auto;
+            }
+
+            .claim-card {
+                padding: 28px 22px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">
+        Campus<span>Find</span>
+    </a>
+
+    <a href="dashboard.html" class="back-btn">
+        Back to Dashboard
+    </a>
+</header>
+
+<main class="main-container">
+
+    <section class="claim-card">
+
+        <div class="top-line"></div>
+
+        <div class="tag">ITEM RECOVERY SYSTEM</div>
+
+        <h1>Claim This Item</h1>
+
+        <p class="description">
+            Think this item belongs to you?
+            Submit a claim request with accurate information.
+            The item owner will review your details before approving
+            the request.
+        </p>
+
+        <form id="claimForm">
+
+            <div class="form-group">
+                <label for="itemId">Item ID</label>
+
+                <input
+                    type="number"
+                    id="itemId"
+                    min="1"
+                    required
+                    placeholder="Enter the found item ID"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="claimDescription">
+                    Ownership Verification Details
+                </label>
+
+                <textarea
+                    id="claimDescription"
+                    minlength="10"
+                    required
+                    placeholder="Describe the item, its identifying features and any details that can prove ownership..."
+                ></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitButton">
+                Submit Claim Request
+            </button>
+
+        </form>
+
+        <div id="message" role="status"></div>
+
+        <div class="note">
+            Your request will be sent to the person who reported
+            this found item. You cannot claim an item that you
+            reported yourself.
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    CampusFind | Smart Lost and Found Management System
+</footer>
+
+<script>
+    const user = JSON.parse(
+        localStorage.getItem("campusfindUser") || "null"
+    );
+
+    const params = new URLSearchParams(window.location.search);
+    const itemId = params.get("item_id");
+
+    const itemIdInput = document.getElementById("itemId");
+    const claimForm = document.getElementById("claimForm");
+    const message = document.getElementById("message");
+    const submitButton = document.getElementById("submitButton");
+
+    if (itemId && Number(itemId) > 0) {
+        itemIdInput.value = itemId;
+        itemIdInput.readOnly = true;
+    }
+
+    function showMessage(text, success) {
+        message.style.display = "block";
+        message.style.color = success ? "#8cf0b2" : "#ffaaaa";
+        message.style.background = success
+            ? "rgba(25, 145, 76, 0.2)"
+            : "rgba(190, 50, 50, 0.2)";
+        message.style.border = success
+            ? "1px solid rgba(90, 220, 135, 0.3)"
+            : "1px solid rgba(240, 100, 100, 0.3)";
+        message.textContent = text;
+    }
+
+    claimForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        if (!user || !user.user_id) {
+            showMessage(
+                "Please login before submitting a claim.",
+                false
+            );
+            return;
+        }
+
+        const itemIdValue = itemIdInput.value.trim();
+
+        const description = document
+            .getElementById("claimDescription")
+            .value.trim();
+
+        if (!itemIdValue || Number(itemIdValue) <= 0) {
+            showMessage("Please enter a valid item ID.", false);
+            return;
+        }
+
+        if (description.length < 10) {
+            showMessage(
+                "Please provide at least 10 characters explaining your ownership.",
+                false
+            );
+            return;
+        }
+
+        const claimData = {
+            user_id: user.user_id,
+            item_id: Number(itemIdValue),
+            claim_description: description
+        };
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+
+        try {
+
+            const response = await fetch(
+                "http://127.0.0.1:5000/claim-item",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(claimData)
+                }
+            );
+
+            const result = await response.json();
+
+            if (response.ok) {
+
+                showMessage(
+                    "Claim request submitted successfully! The item owner will be notified.",
+                    true
+                );
+
+                document.getElementById("claimDescription").value = "";
+
+            } else {
+
+                showMessage(
+                    result.message || "Unable to submit claim.",
+                    false
+                );
+
+            }
+
+        } catch (error) {
+
+            showMessage(
+                "Unable to connect to the server. Please try again.",
+                false
+            );
+
+            console.error(error);
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Claim Request";
+
+        }
+
+    });
+</script>
+
+</body>
+</html>

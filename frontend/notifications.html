@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | CampusFind</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(0,230,118,.13), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(0,150,80,.12), transparent 35%),
+                #070d0a;
+            color: #f1fff6;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            background: rgba(7,18,11,.95);
+            border-bottom: 1px solid rgba(0,230,118,.2);
+            box-shadow: 0 8px 25px rgba(0,0,0,.3);
+        }
+
+        .header h2 {
+            color: #00e676;
+            letter-spacing: 1px;
+        }
+
+        .header a {
+            color: #00e676;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .header a:hover {
+            color: white;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 55px 7%;
+        }
+
+        .container h1 {
+            color: #00e676;
+            font-size: clamp(30px, 5vw, 42px);
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #a0b9aa;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .notification {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #193726, #09140e);
+            border: 1px solid rgba(0,230,118,.2);
+            box-shadow:
+                0 12px 25px rgba(0,0,0,.35),
+                inset 0 1px 1px rgba(255,255,255,.05);
+            transition: .3s;
+        }
+
+        .notification:hover {
+            transform: translateY(-5px);
+            border-color: #00e676;
+            box-shadow: 0 18px 35px rgba(0,230,118,.12);
+        }
+
+        .notification.unread {
+            border-left: 5px solid #00e676;
+            background: linear-gradient(145deg, #204b32, #0b1910);
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification p {
+            color: #f1fff6;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .notification small {
+            color: #91aa99;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status.unread-status {
+            background: rgba(0,230,118,.15);
+            color: #00e676;
+        }
+
+        .status.read-status {
+            background: rgba(255,255,255,.08);
+            color: #a0b9aa;
+        }
+
+        .notification button {
+            background: linear-gradient(110deg, #00c853, #00e676);
+            color: #04130a;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 800;
+            white-space: nowrap;
+            transition: .3s;
+        }
+
+        .notification button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,230,118,.25);
+        }
+
+        .notification button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .empty,
+        .loading {
+            text-align: center;
+            background: linear-gradient(145deg, #193726, #09140e);
+            padding: 45px 25px;
+            border-radius: 18px;
+            color: #a0b9aa;
+            border: 1px solid rgba(0,230,118,.2);
+            box-shadow: 0 12px 25px rgba(0,0,0,.35);
+        }
+
+        .empty h3 {
+            color: #00e676;
+            margin-bottom: 12px;
+        }
+
+        .loading {
+            color: #00e676;
+        }
+
+        @media(max-width: 600px) {
+            .header {
+                padding: 17px 5%;
+            }
+
+            .container {
+                padding: 40px 6%;
+            }
+
+            .notification {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 22px;
+            }
+
+            .notification button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <h2>CampusFind</h2>
+    <a href="dashboard.html">Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+    <h1>My Notifications</h1>
+
+    <p class="subtitle">
+        Stay updated about your lost items, found items and claim requests.
+    </p>
+
+    <div id="notificationList">
+        <div class="loading">Loading notifications...</div>
+    </div>
+
+</main>
+
+<script>
+    const API_URL = "http://127.0.0.1:5000";
+
+    let user = null;
+
+    try {
+        user = JSON.parse(
+            localStorage.getItem("campusfindUser") || "null"
+        );
+    } catch (error) {
+        user = null;
+    }
+
+    const notificationList =
+        document.getElementById("notificationList");
+
+    if (!user || !user.user_id) {
+        alert("Please login first.");
+        window.location.href = "login.html";
+    } else {
+        loadNotifications();
+    }
+
+    async function loadNotifications() {
+        notificationList.innerHTML = `
+            <div class="loading">Loading notifications...</div>
+        `;
+
+        try {
+            const response = await fetch(
+                `${API_URL}/notifications?user_id=${encodeURIComponent(user.user_id)}`
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to load notifications."
+                );
+            }
+
+            notificationList.innerHTML = "";
+
+            const notifications = data.notifications || [];
+
+            if (notifications.length === 0) {
+                notificationList.innerHTML = `
+                    <div class="empty">
+                        <h3>No Notifications Yet</h3>
+                        <p>You have no notifications at the moment.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            notifications.forEach(item => {
+
+                const isRead =
+                    item.is_read === true ||
+                    item.is_read === 1 ||
+                    item.is_read === "1";
+
+                const div = document.createElement("div");
+
+                div.className = isRead
+                    ? "notification"
+                    : "notification unread";
+
+                const content = document.createElement("div");
+                content.className = "notification-content";
+
+                const message = document.createElement("p");
+                message.textContent = item.message || "New notification";
+
+                const date = document.createElement("small");
+                date.textContent = item.created_at || "";
+
+                const status = document.createElement("span");
+
+                status.className = isRead
+                    ? "status read-status"
+                    : "status unread-status";
+
+                status.textContent = isRead ? "Read" : "Unread";
+
+                content.appendChild(message);
+                content.appendChild(date);
+                content.appendChild(document.createElement("br"));
+                content.appendChild(status);
+
+                div.appendChild(content);
+
+                if (!isRead) {
+                    const button = document.createElement("button");
+
+                    button.textContent = "Mark as Read";
+
+                    button.onclick = () =>
+                        markAsRead(item.notification_id, button);
+
+                    div.appendChild(button);
+                }
+
+                notificationList.appendChild(div);
+            });
+
+        } catch (error) {
+            notificationList.innerHTML = `
+                <div class="empty">
+                    <h3>Unable to Load Notifications</h3>
+                    <p>${escapeHTML(error.message)}</p>
+                    <p>Please check whether the backend is running.</p>
+                </div>
+            `;
+        }
+    }
+
+    function escapeHTML(value) {
+        const div = document.createElement("div");
+        div.textContent = value ?? "";
+        return div.innerHTML;
+    }
+
+    async function markAsRead(notificationId, button) {
+        button.disabled = true;
+        button.textContent = "Updating...";
+
+        try {
+            const response = await fetch(
+                `${API_URL}/mark-notification-read`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        notification_id: notificationId,
+                        user_id: user.user_id
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to update notification."
+                );
+            }
+
+            await loadNotifications();
+
+        } catch (error) {
+            alert(error.message);
+            button.disabled = false;
+            button.textContent = "Mark as Read";
+        }
+    }
+</script>
+
+</body>
+</html>

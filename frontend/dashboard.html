@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFind Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(0,230,118,.13), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(0,150,80,.12), transparent 35%),
+                #070d0a;
+            color: #f1fff6;
+            font-family: Arial, sans-serif;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 7%;
+            background: rgba(7,18,11,.94);
+            border-bottom: 1px solid rgba(0,230,118,.2);
+            backdrop-filter: blur(18px);
+        }
+
+        .dashboard-logo {
+            width: 170px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .header-links a {
+            color: #00e676;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .header-links a:hover {
+            color: white;
+        }
+
+        .logout-btn {
+            color: #ff7777 !important;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 60px 7%;
+        }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 42px);
+            color: #00e676;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            color: #a0b9aa;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+            perspective: 1000px;
+        }
+
+        .card {
+            padding: 30px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #193726, #09140e);
+            border: 1px solid rgba(0,230,118,.2);
+            box-shadow:
+                0 15px 30px rgba(0,0,0,.4),
+                inset 0 1px 1px rgba(255,255,255,.06);
+            transition: .35s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) rotateX(2deg);
+            border-color: #00e676;
+            box-shadow: 0 20px 40px rgba(0,230,118,.15);
+        }
+
+        .card h3 {
+            color: #00e676;
+            font-size: 21px;
+            margin-top: 0;
+        }
+
+        .card p {
+            color: #b5cabb;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 20px;
+            border-radius: 9px;
+            background: linear-gradient(110deg, #00c853, #00e676);
+            color: #04130a;
+            text-decoration: none;
+            font-weight: 800;
+            box-shadow: 0 5px 15px rgba(0,230,118,.15);
+            transition: .3s;
+        }
+
+        .card a:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,230,118,.3);
+        }
+
+        @media(max-width: 600px) {
+            .dashboard-header {
+                padding: 15px 5%;
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .dashboard-logo {
+                width: 140px;
+            }
+
+            .dashboard-container {
+                padding: 40px 6%;
+            }
+
+            .card {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="dashboard-header">
+
+    <a href="index.html">
+        <img src="images/campusfind-logo.png"
+             alt="CampusFind Logo"
+             class="dashboard-logo">
+    </a>
+
+    <nav class="header-links">
+        <a href="notifications.html">Notifications</a>
+        <a href="profile.html">My Profile</a>
+        <a href="login.html" class="logout-btn" onclick="logout()">Logout</a>
+    </nav>
+
+</header>
+
+<main class="dashboard-container">
+
+    <h1 id="welcomeMessage">Welcome to CampusFind!</h1>
+
+    <p class="subtitle">
+        Find lost items, report found belongings and connect with your campus community.
+    </p>
+
+    <section class="dashboard-grid">
+
+        <div class="card">
+            <h3>Report Lost Item</h3>
+            <p>Report an item you have lost on campus.</p>
+            <a href="report-lost.html">Report Lost</a>
+        </div>
+
+        <div class="card">
+            <h3>Report Found Item</h3>
+            <p>Help someone recover their lost belongings.</p>
+            <a href="report-found.html">Report Found</a>
+        </div>
+
+        <div class="card">
+            <h3>Search Items</h3>
+            <p>Search for lost and found items.</p>
+            <a href="search-items.html">Search Now</a>
+        </div>
+
+        <div class="card">
+            <h3>My Reports</h3>
+            <p>View the items you have reported.</p>
+            <a href="my-reports.html">My Reports</a>
+        </div>
+
+        <div class="card">
+            <h3>My Claims</h3>
+            <p>Check the status of your claim requests.</p>
+            <a href="my-claims.html">View My Claims</a>
+        </div>
+
+        <div class="card">
+            <h3>Manage Claims</h3>
+            <p>Review requests received for your found items.</p>
+            <a href="manage-claims.html">Manage Claims</a>
+        </div>
+
+        <div class="card">
+            <h3>Item Status Management</h3>
+            <p>Update the status of your found items.</p>
+            <a href="item-status.html">Manage Item Status</a>
+        </div>
+
+        <div class="card">
+            <h3>Notifications</h3>
+            <p>View updates about your claim requests.</p>
+            <a href="notifications.html">View Notifications</a>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+    let user;
+
+    try {
+        user = JSON.parse(
+            localStorage.getItem("campusfindUser") || "null"
+        );
+    } catch (error) {
+        user = null;
+    }
+
+    if (!user || !user.user_id) {
+        alert("Please login first.");
+        window.location.href = "login.html";
+    } else {
+        document.getElementById("welcomeMessage").textContent =
+            "Welcome, " + (user.full_name || "User") + "!";
+    }
+
+    function logout() {
+        localStorage.removeItem("campusfindUser");
+    }
+</script>
+
+</body>
+</html>

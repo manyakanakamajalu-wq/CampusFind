@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reports | CampusFind</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-card">
+
+        <a href="index.html" class="auth-logo">
+            <img src="images/campusfind-logo.png"
+                 alt="CampusFind Logo"
+                 style="width: 190px; height: auto; object-fit: contain;">
+        </a>
+
+        <h2>My Reports</h2>
+
+        <p class="auth-subtitle">
+            View and manage your reported items.
+        </p>
+
+        <div class="summary-box">
+
+            <p>Total Lost Reports: <span id="totalLost">0</span></p>
+
+            <p>Total Found Reports: <span id="totalFound">0</span></p>
+
+            <p>Total Reports: <span id="totalReports">0</span></p>
+
+        </div>
+
+        <div class="report-section">
+
+            <h3>Lost Items</h3>
+
+            <div id="lostReports">
+                Loading lost reports...
+            </div>
+
+            <h3>Found Items</h3>
+
+            <div id="foundReports">
+                Loading found reports...
+            </div>
+
+        </div>
+
+        <a href="dashboard.html" class="back-home">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <script src="js/my-reports.js"></script>
+
+</body>
+</html>

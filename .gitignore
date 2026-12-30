@@ -1,0 +1,20 @@
+# Environment files
+.env
+*.env
+backend/.env
+
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# Editor settings
+.vscode/
+.DS_Store

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Claims | CampusFind</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(0,230,118,.13), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(0,150,80,.12), transparent 35%),
+                #070d0a;
+            color: #f1fff6;
+            font-family: Arial, sans-serif;
+        }
+
+        .claims-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 18px 7%;
+            background: rgba(7,18,11,.94);
+            border-bottom: 1px solid rgba(0,230,118,.2);
+        }
+
+        .header-logo {
+            width: 170px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 11px 20px;
+            border-radius: 10px;
+            background: linear-gradient(110deg,#00c853,#00e676);
+            color: #04130a !important;
+            text-decoration: none;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,230,118,.25);
+        }
+
+        .claims-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 65px 7%;
+        }
+
+        .claims-container h1 {
+            color: #f1fff6;
+            font-size: clamp(30px,5vw,45px);
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #a0b9aa;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .claim-card {
+            background: linear-gradient(
+                145deg,
+                rgba(25,55,38,.95),
+                rgba(9,20,14,.98)
+            );
+            border: 1px solid rgba(0,230,118,.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,.35);
+            transition: .35s;
+        }
+
+        .claim-card:hover {
+            transform: translateY(-4px);
+            border-color: #00e676;
+        }
+
+        .claim-card h3 {
+            color: #00e676;
+            font-size: 23px;
+            margin-top: 0;
+            margin-bottom: 22px;
+        }
+
+        .claim-card p {
+            color: #b5cabb;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+            font-size: 14px;
+        }
+
+        .claim-card strong {
+            color: #f1fff6;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .status.Pending {
+            background: rgba(255,193,7,.15);
+            color: #ffd54f;
+        }
+
+        .status.Approved {
+            background: rgba(0,230,118,.15);
+            color: #00e676;
+        }
+
+        .status.Rejected {
+            background: rgba(244,67,54,.15);
+            color: #ff7777;
+        }
+
+        .approve-btn,
+        .reject-btn {
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 12px 10px 0 0;
+            font-weight: 800;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .approve-btn {
+            background: linear-gradient(110deg,#00c853,#00e676);
+            color: #04130a;
+        }
+
+        .reject-btn {
+            background: linear-gradient(110deg,#d32f2f,#ff5252);
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .message {
+            background: linear-gradient(
+                145deg,
+                rgba(25,55,38,.9),
+                rgba(9,20,14,.96)
+            );
+            border: 1px solid rgba(0,230,118,.2);
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-align: center;
+            color: #a0b9aa;
+        }
+
+        .message h3 {
+            color: #00e676;
+        }
+
+        .message a {
+            color: #00e676;
+            font-weight: bold;
+        }
+
+        @media(max-width:600px) {
+            .claims-header {
+                padding: 15px 5%;
+            }
+
+            .header-logo {
+                width: 135px;
+            }
+
+            .claims-container {
+                padding: 45px 6%;
+            }
+
+            .claim-card {
+                padding: 22px;
+            }
+
+            .nav-btn {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="claims-header">
+
+    <a href="index.html">
+        <img
+            src="images/campusfind-logo.png"
+            alt="CampusFind Logo"
+            class="header-logo"
+        >
+    </a>
+
+    <div class="header-links">
+
+        <a href="notifications.html" class="nav-btn">
+            Notifications
+        </a>
+
+        <a href="dashboard.html" class="nav-btn">
+            Dashboard
+        </a>
+
+    </div>
+
+</header>
+
+<main class="claims-container">
+
+    <h1>Manage Claim Requests</h1>
+
+    <p class="subtitle">
+        Review and manage requests submitted for your found items.
+    </p>
+
+    <div id="claimsContainer">
+
+        <div class="message">
+            Loading claim requests...
+        </div>
+
+    </div>
+
+</main>
+
+<script>
+
+const API_URL = "http://127.0.0.1:5000";
+
+const claimsContainer = document.getElementById("claimsContainer");
+
+let user;
+
+try {
+    user = JSON.parse(
+        localStorage.getItem("campusfindUser") || "null"
+    );
+} catch (error) {
+    user = null;
+}
+
+function escapeHTML(value) {
+    const div = document.createElement("div");
+    div.textContent = value ?? "";
+    return div.innerHTML;
+}
+
+
+// LOAD CLAIM REQUESTS
+async function loadClaims() {
+
+    if (!user || !user.user_id) {
+
+        claimsContainer.innerHTML = `
+            <div class="message">
+                <h3>Please Login</h3>
+                <p>Please login to manage claim requests.</p>
+                <a href="login.html">Login Here</a>
+            </div>
+        `;
+
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/manage-claims?user_id=${encodeURIComponent(user.user_id)}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load claims.");
+        }
+
+        const claims = data.claims || [];
+
+        if (!Array.isArray(claims) || claims.length === 0) {
+
+            claimsContainer.innerHTML = `
+                <div class="message">
+                    <h3>No Claim Requests Yet</h3>
+                    <p>You have not received any claim requests.</p>
+                </div>
+            `;
+
+            return;
+        }
+
+        claimsContainer.innerHTML = claims.map(claim => {
+
+            const status = String(claim.claim_status || "Pending");
+
+            const safeStatus = [
+                "Pending",
+                "Approved",
+                "Rejected"
+            ].includes(status) ? status : "Pending";
+
+            return `
+                <div class="claim-card">
+
+                    <h3>${escapeHTML(claim.item_name)}</h3>
+
+                    <p>
+                        <strong>Claim ID:</strong>
+                        ${escapeHTML(claim.claim_id)}
+                    </p>
+
+                    <p>
+                        <strong>Claimant Name:</strong>
+                        ${escapeHTML(claim.claimant_name)}
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        ${escapeHTML(claim.claimant_email)}
+                    </p>
+
+                    <p>
+                        <strong>Claim Description:</strong><br>
+                        ${escapeHTML(claim.claim_description)}
+                    </p>
+
+                    <p>
+                        <strong>Request Date:</strong>
+                        ${escapeHTML(claim.created_at)}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+
+                        <span class="status ${safeStatus}">
+                            ${escapeHTML(safeStatus)}
+                        </span>
+                    </p>
+
+                    ${
+                        safeStatus === "Pending"
+                        ? `
+                            <button
+                                class="approve-btn"
+                                onclick="updateClaim(${Number(claim.claim_id)}, 'Approved', this)">
+                                Approve
+                            </button>
+
+                            <button
+                                class="reject-btn"
+                                onclick="updateClaim(${Number(claim.claim_id)}, 'Rejected', this)">
+                                Reject
+                            </button>
+                        `
+                        : `
+                            <p>
+                                <strong>Request already processed.</strong>
+                            </p>
+                        `
+                    }
+
+                </div>
+            `;
+
+        }).join("");
+
+    } catch (error) {
+
+        claimsContainer.innerHTML = `
+            <div class="message">
+                <h3>Unable to Load Claims</h3>
+                <p>Please check whether the backend is running.</p>
+                <p>${escapeHTML(error.message)}</p>
+            </div>
+        `;
+
+    }
+}
+
+
+// APPROVE OR REJECT CLAIM
+async function updateClaim(claimId, status, button) {
+
+    const confirmed = confirm(
+        `Are you sure you want to ${status.toLowerCase()} this claim?`
+    );
+
+    if (!confirmed) return;
+
+    const buttons = button.parentElement.querySelectorAll("button");
+
+    buttons.forEach(btn => btn.disabled = true);
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/update-claim-status`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    claim_id: claimId,
+                    user_id: user.user_id,
+                    status: status
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to update claim.");
+        }
+
+        alert(data.message || `Claim ${status} successfully!`);
+
+        await loadClaims();
+
+    } catch (error) {
+
+        alert(error.message);
+
+        buttons.forEach(btn => btn.disabled = false);
+
+    }
+}
+
+
+// INITIAL LOAD
+loadClaims();
+
+</script>
+
+</body>
+</html>

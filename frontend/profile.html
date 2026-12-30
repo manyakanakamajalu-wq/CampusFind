@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | CampusFind</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+
+            background:
+                radial-gradient(circle at 15% 15%, rgba(0,230,118,.13), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(0,150,80,.12), transparent 35%),
+                #070d0a;
+
+            color: #f1fff6;
+        }
+
+        .profile-card {
+            width: 100%;
+            max-width: 500px;
+            padding: 40px 35px;
+
+            background: linear-gradient(145deg, #193726, #09140e);
+
+            border: 1px solid rgba(0,230,118,.25);
+            border-radius: 22px;
+
+            box-shadow:
+                0 20px 45px rgba(0,0,0,.4),
+                inset 0 1px 1px rgba(255,255,255,.05);
+
+            text-align: center;
+
+            transition: .3s;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            border-color: #00e676;
+            box-shadow: 0 22px 45px rgba(0,230,118,.12);
+        }
+
+        .logo {
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .logo img {
+            width: 190px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        h2 {
+            color: #00e676;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #a0b9aa;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            margin: 0 auto 20px;
+
+            border-radius: 50%;
+
+            background: linear-gradient(145deg, #00c853, #087a3d);
+
+            border: 3px solid rgba(0,230,118,.4);
+
+            color: #04130a;
+            font-size: 35px;
+            font-weight: bold;
+
+            box-shadow: 0 10px 25px rgba(0,230,118,.2);
+        }
+
+        #profileName {
+            color: #00e676;
+            font-size: 23px;
+            margin-bottom: 25px;
+        }
+
+        .profile-details {
+            text-align: left;
+            padding: 22px;
+
+            background: rgba(0,0,0,.2);
+
+            border: 1px solid rgba(0,230,118,.15);
+            border-radius: 15px;
+        }
+
+        .detail-row {
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(0,230,118,.12);
+
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-row strong {
+            color: #00e676;
+            font-size: 13px;
+        }
+
+        .detail-row span {
+            color: #e1f5e8;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .back-home {
+            display: block;
+            margin-top: 28px;
+            padding: 14px;
+
+            background: linear-gradient(110deg, #00c853, #00e676);
+
+            color: #04130a;
+            text-decoration: none;
+            font-weight: bold;
+
+            border-radius: 10px;
+            transition: .3s;
+        }
+
+        .back-home:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(0,230,118,.2);
+        }
+
+        @media(max-width: 500px) {
+            .profile-card {
+                padding: 30px 20px;
+            }
+
+            h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main class="profile-card">
+
+        <a href="index.html" class="logo">
+            <img src="images/campusfind-logo.png"
+                 alt="CampusFind Logo">
+        </a>
+
+        <h2>My Profile</h2>
+
+        <p class="subtitle">
+            View your CampusFind account information.
+        </p>
+
+        <div class="profile-avatar">CF</div>
+
+        <h3 id="profileName">Loading...</h3>
+
+        <div class="profile-details">
+
+            <div class="detail-row">
+                <strong>Email Address</strong>
+                <span id="profileEmail">Loading...</span>
+            </div>
+
+            <div class="detail-row">
+                <strong>College</strong>
+                <span id="profileCollege">Loading...</span>
+            </div>
+
+            <div class="detail-row">
+                <strong>Account Role</strong>
+                <span id="profileRole">Loading...</span>
+            </div>
+
+            <div class="detail-row">
+                <strong>Department</strong>
+                <span id="profileDepartment">Not provided</span>
+            </div>
+
+        </div>
+
+        <a href="dashboard.html" class="back-home">
+            Back to Dashboard
+        </a>
+
+    </main>
+
+    <script src="js/profile.js"></script>
+
+</body>
+
+</html>

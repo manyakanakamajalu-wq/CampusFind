@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFind - Lost & Found</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(0,230,118,.14), transparent 35%),
+                radial-gradient(circle at 85% 75%, rgba(0,150,80,.12), transparent 35%),
+                #070d0a;
+            color: #f1fff6;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 18px 7%;
+            background: rgba(7,18,11,.94);
+            border-bottom: 1px solid rgba(0,230,118,.2);
+            backdrop-filter: blur(18px);
+        }
+
+        .site-logo {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+        }
+
+        nav a {
+            color: #d5eadd;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #00e676;
+        }
+
+        .login-btn {
+            background: linear-gradient(110deg,#00c853,#00e676);
+            color: #04130a;
+            padding: 11px 25px;
+            border-radius: 10px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 510px;
+            display: flex;
+            align-items: center;
+            padding: 85px 10%;
+            background:
+                radial-gradient(circle at 80% 40%, rgba(0,230,118,.12), transparent 35%);
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .tag {
+            color: #00e676;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px,6vw,65px);
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #00e676;
+        }
+
+        .hero-content > p:not(.tag) {
+            color: #a0b9aa;
+            font-size: 17px;
+            max-width: 580px;
+            line-height: 1.7;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 11px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .btn.primary {
+            background: linear-gradient(110deg,#00c853,#00e676);
+            color: #04130a;
+            box-shadow: 0 8px 25px rgba(0,230,118,.15);
+        }
+
+        .btn.secondary {
+            border: 1px solid #00e676;
+            color: #00e676;
+            background: rgba(0,230,118,.06);
+        }
+
+        /* FEATURES */
+
+        .features,
+        .items {
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .features h2,
+        .items h2 {
+            font-size: 35px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .features > p,
+        .section-description {
+            color: #a0b9aa;
+            margin-bottom: 40px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .feature-card {
+            padding: 32px 25px;
+            border-radius: 20px;
+            background: linear-gradient(145deg,rgba(25,55,38,.9),rgba(9,20,14,.96));
+            border: 1px solid rgba(0,230,118,.16);
+            box-shadow: 0 15px 40px rgba(0,0,0,.3);
+            transition: .35s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-9px);
+            border-color: #00e676;
+            box-shadow: 0 15px 40px rgba(0,230,118,.12);
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            color: #00e676;
+            font-weight: 900;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            color: #f1fff6;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #a0b9aa;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .feature-card a,
+        .items > p a {
+            color: #00e676;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        /* LIVE ITEMS SECTION */
+
+        .items {
+            background: rgba(0,230,118,.025);
+            border-top: 1px solid rgba(0,230,118,.1);
+            border-bottom: 1px solid rgba(0,230,118,.1);
+        }
+
+        .item-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+            gap: 25px;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .item-card {
+            overflow: hidden;
+            border-radius: 19px;
+            background: linear-gradient(145deg,#193726,#09140e);
+            border: 1px solid rgba(0,230,118,.17);
+            box-shadow: 0 15px 40px rgba(0,0,0,.3);
+            transition: .35s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-8px);
+            border-color: #00e676;
+            box-shadow: 0 18px 40px rgba(0,230,118,.12);
+        }
+
+        .item-photo {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background: #102419;
+            display: block;
+        }
+
+        .no-image {
+            width: 100%;
+            height: 210px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg,#173d29,#09140e);
+            color: #00e676;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .item-details {
+            padding: 20px;
+        }
+
+        .item-badge {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 13px;
+        }
+
+        .lost-badge {
+            background: rgba(255,75,75,.15);
+            color: #ff7777;
+            border: 1px solid rgba(255,75,75,.3);
+        }
+
+        .found-badge {
+            background: rgba(0,230,118,.13);
+            color: #39e99b;
+            border: 1px solid rgba(0,230,118,.3);
+        }
+
+        .item-details h3 {
+            color: #f1fff6;
+            font-size: 19px;
+            margin: 5px 0 12px;
+        }
+
+        .item-details p {
+            color: #a0b9aa;
+            font-size: 13px;
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+
+        .item-action {
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin-top: 17px;
+            padding: 11px;
+            border-radius: 9px;
+            background: linear-gradient(110deg,#00c853,#00e676);
+            color: #04130a;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 900;
+            transition: .3s;
+        }
+
+        .item-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,230,118,.2);
+        }
+
+        .loading-message,
+        .empty-message,
+        .error-message {
+            grid-column: 1 / -1;
+            padding: 35px;
+            color: #a0b9aa;
+            text-align: center;
+            background: rgba(25,55,38,.5);
+            border-radius: 15px;
+        }
+
+        .error-message {
+            color: #ff9999;
+        }
+
+        .view-all {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 13px 25px;
+            border: 1px solid #00e676;
+            color: #00e676;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .view-all:hover {
+            background: #00e676;
+            color: #04130a;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 45px 20px;
+            background: #050a07;
+            border-top: 1px solid rgba(0,230,118,.2);
+        }
+
+        footer h2 {
+            color: #00e676;
+            margin-bottom: 12px;
+        }
+
+        footer p {
+            color: #a0b9aa;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        @media(max-width:768px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 75px 7%;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .features,
+            .items {
+                padding: 55px 6%;
+            }
+
+            .features h2,
+            .items h2 {
+                font-size: 28px;
+            }
+
+            .feature-card:hover,
+            .item-card:hover {
+                transform: translateY(-3px);
+            }
+        }
+
+        @media(max-width:420px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <a href="index.html">
+            <img src="images/campusfind-logo.png"
+                 alt="CampusFind Logo"
+                 class="site-logo">
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#about">About</a>
+            <a href="#items">Latest Items</a>
+            <a href="search-items.html">Browse Items</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="login.html" class="login-btn">Login</a>
+
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="tag">YOUR CAMPUS LOST & FOUND PLATFORM</p>
+
+            <h1>
+                Lost Something?<br>
+                <span>Let's Find It Together.</span>
+            </h1>
+
+            <p>
+                A simple way to report lost items, find missing
+                belongings and reconnect people on campus.
+            </p>
+
+            <div class="buttons">
+
+                <a href="report-lost.html" class="btn primary">
+                    Report Lost Item
+                </a>
+
+                <a href="report-found.html" class="btn secondary">
+                    Report Found Item
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES SECTION -->
+
+    <section class="features" id="about">
+
+        <h2>How CampusFind Works</h2>
+
+        <p>Helping our campus community reunite with their belongings.</p>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">01</div>
+
+                <h3>Report Lost Items</h3>
+
+                <p>Tell the campus community what you have lost.</p>
+
+                <a href="report-lost.html">Report Now</a>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">02</div>
+
+                <h3>Search Items</h3>
+
+                <p>Browse recently found items and find possible matches.</p>
+
+                <a href="search-items.html">Search Now</a>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">03</div>
+
+                <h3>Get It Back</h3>
+
+                <p>Submit a claim and safely recover your belongings.</p>
+
+                <a href="login.html">Get Started</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- LATEST ITEMS SECTION -->
+
+    <section class="items" id="items">
+
+        <h2>Latest Campus Items</h2>
+
+        <p class="section-description">
+            Explore recently reported lost and found belongings.
+        </p>
+
+        <div class="item-container" id="latestItems">
+
+            <div class="loading-message">
+                Loading latest items...
+            </div>
+
+        </div>
+
+        <a href="search-items.html" class="view-all">
+            View All Items
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer id="contact">
+
+        <h2>CampusFind</h2>
+
+        <p>Lost something? Found something? Let's help each other.</p>
+
+        <p>© 2026 CampusFind. All Rights Reserved.</p>
+
+    </footer>
+
+    <script>
+
+        const API_URL = "http://127.0.0.1:5000";
+
+        const latestItems = document.getElementById("latestItems");
+
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, function(char) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[char];
+            });
+        }
+
+        // CORRECTED IMAGE URL FUNCTION
+        function getImageURL(imagePath) {
+
+            if (!imagePath) {
+                return "";
+            }
+
+            if (imagePath.startsWith("http://") ||
+                imagePath.startsWith("https://")) {
+                return imagePath;
+            }
+
+            return API_URL + "/uploads/" + imagePath.replace(/^\/+/, "");
+
+        }
+
+        function createItemCard(item) {
+
+            const isFound = item.item_type === "Found";
+
+            const badge = isFound
+                ? `<span class="item-badge found-badge">FOUND ITEM</span>`
+                : `<span class="item-badge lost-badge">LOST ITEM</span>`;
+
+            const imageURL = getImageURL(item.image_path);
+
+            const imageHTML = imageURL
+                ? `<img class="item-photo"
+                        src="${escapeHTML(imageURL)}"
+                        alt="${escapeHTML(item.item_name)}"
+                        onerror="this.outerHTML='<div class=&quot;no-image&quot;>Image unavailable</div>'">`
+                : `<div class="no-image">No image uploaded</div>`;
+
+            const action = isFound
+                ? `<a href="login.html" class="item-action">Login to Request Claim</a>`
+                : `<a href="search-items.html" class="item-action">View Item Details</a>`;
+
+            return `
+                <div class="item-card">
+
+                    ${imageHTML}
+
+                    <div class="item-details">
+
+                        ${badge}
+
+                        <h3>${escapeHTML(item.item_name)}</h3>
+
+                        <p>
+                            <strong>Category:</strong>
+                            ${escapeHTML(item.category)}
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            ${escapeHTML(item.item_location || "Not provided")}
+                        </p>
+
+                        <p>
+                            <strong>Date:</strong>
+                            ${escapeHTML(item.item_date || "Not provided")}
+                        </p>
+
+                        ${action}
+
+                    </div>
+
+                </div>
+            `;
+
+        }
+
+        async function loadLatestItems() {
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "/search-items?name=&category=&type=All"
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to load items.");
+                }
+
+                const items = data.items || [];
+
+                if (items.length === 0) {
+
+                    latestItems.innerHTML = `
+                        <div class="empty-message">
+                            No lost or found items have been reported yet.
+                        </div>
+                    `;
+
+                    return;
+                }
+
+                // Show the latest items first.
+                items.sort(function(a, b) {
+                    return new Date(b.item_date) - new Date(a.item_date);
+                });
+
+                // Display a maximum of 8 items.
+                const recentItems = items.slice(0, 8);
+
+                latestItems.innerHTML = recentItems
+                    .map(createItemCard)
+                    .join("");
+
+            } catch (error) {
+
+                console.error("Homepage Items Error:", error);
+
+                latestItems.innerHTML = `
+                    <div class="error-message">
+                        Unable to load items. Please check the server connection.
+                    </div>
+                `;
+
+            }
+
+        }
+
+        loadLatestItems();
+
+    </script>
+
+</body>
+</html>
