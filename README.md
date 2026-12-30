@@ -41,6 +41,7 @@ CampusFind/
 │
 ├── backend/
 ├── frontend/
+├── screenshots/
 ├── uploads/
 ├── .gitignore
 └── README.md
@@ -65,3 +66,14 @@ CampusFind/
 ## Project Objective
 
 The main objective of CampusFind is to make the lost and found process easier, faster, and more organized within college campuses.
+
+## Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Student Dashboard
+![Student Dashboard](screenshots/dashboard.png)
+
+### Search Items
+![Search Items](screenshots/search-items.png)
